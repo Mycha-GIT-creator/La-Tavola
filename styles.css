@@ -1,0 +1,644 @@
+/* ══════════════════════════════════════════════════════════════════════
+   La Tavola — Restaurant Ordering System Stylesheet
+   Aesthetic: Warm Italian bistro — dark terracotta, cream, warm gold
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── Design Tokens ─────────────────────────────────────────────────── */
+.root {
+    /* Palette */
+    -color-bg:            #1a1208;
+    -color-bg-2:          #231a0e;
+    -color-bg-card:       #2d2010;
+    -color-surface:       #3a2a14;
+    -color-accent:        #c8913a;
+    -color-accent-light:  #e8b45a;
+    -color-accent-muted:  #8a5e24;
+    -color-text-primary:  #f5ead5;
+    -color-text-secondary:#b09060;
+    -color-text-muted:    #7a6040;
+    -color-separator:     #4a3520;
+    -color-danger:        #c0392b;
+    -color-success:       #27ae60;
+
+    /* Typography */
+    -fx-font-family: "Georgia", "Palatino Linotype", serif;
+    -fx-background-color: -color-bg;
+}
+
+/* ── Global ──────────────────────────────────────────────────────────── */
+.root-pane {
+    -fx-background-color: -color-bg;
+}
+
+/* ── Top Bar ─────────────────────────────────────────────────────────── */
+.top-bar {
+    -fx-background-color: -color-bg-2;
+    -fx-padding: 14 24 14 24;
+    -fx-border-color: -color-separator;
+    -fx-border-width: 0 0 1 0;
+    -fx-spacing: 20;
+}
+
+.brand-name {
+    -fx-font-size: 26px;
+    -fx-font-family: "Georgia", serif;
+    -fx-font-style: italic;
+    -fx-text-fill: -color-accent;
+    -fx-font-weight: bold;
+}
+
+.brand-tagline {
+    -fx-font-size: 10px;
+    -fx-text-fill: -color-text-muted;
+    -fx-font-family: "Georgia", serif;
+    -fx-letter-spacing: 2px;
+}
+
+/* ── Search ──────────────────────────────────────────────────────────── */
+.search-wrapper {
+    -fx-background-color: -color-surface;
+    -fx-background-radius: 6;
+    -fx-padding: 0 12 0 10;
+    -fx-border-color: -color-separator;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+}
+
+.search-icon {
+    -fx-text-fill: -color-text-muted;
+    -fx-font-size: 18px;
+    -fx-padding: 0 6 0 0;
+}
+
+.search-field {
+    -fx-background-color: transparent;
+    -fx-text-fill: -color-text-primary;
+    -fx-prompt-text-fill: -color-text-muted;
+    -fx-font-size: 13px;
+    -fx-border-width: 0;
+    -fx-padding: 8 0 8 0;
+    -fx-pref-width: 220;
+    -fx-font-family: "Georgia", serif;
+}
+
+.search-field:focused {
+    -fx-background-color: transparent;
+}
+
+/* ── Table Selector ──────────────────────────────────────────────────── */
+.table-label {
+    -fx-text-fill: -color-text-secondary;
+    -fx-font-size: 13px;
+}
+
+.table-spinner {
+    -fx-background-color: -color-surface;
+    -fx-border-color: -color-separator;
+    -fx-border-radius: 4;
+}
+
+.table-spinner .text-field {
+    -fx-text-fill: -color-text-primary;
+    -fx-background-color: transparent;
+    -fx-font-size: 14px;
+    -fx-alignment: CENTER;
+}
+
+.table-spinner .increment-arrow-button,
+.table-spinner .decrement-arrow-button {
+    -fx-background-color: -color-surface;
+}
+
+.table-spinner .increment-arrow,
+.table-spinner .decrement-arrow {
+    -fx-background-color: -color-accent;
+}
+
+/* ── Cart Button ─────────────────────────────────────────────────────── */
+.cart-badge-wrapper {
+    -fx-padding: 0 0 0 16;
+}
+
+.cart-btn {
+    -fx-background-color: -color-accent;
+    -fx-text-fill: -color-bg;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20 10 20;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-font-family: "Georgia", serif;
+}
+
+.cart-btn:hover {
+    -fx-background-color: -color-accent-light;
+}
+
+.cart-count {
+    -fx-background-color: -color-danger;
+    -fx-text-fill: white;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-min-width: 18;
+    -fx-min-height: 18;
+    -fx-alignment: CENTER;
+    -fx-background-radius: 9;
+    -fx-translate-x: 6;
+    -fx-translate-y: -6;
+}
+
+/* ── Split Pane ──────────────────────────────────────────────────────── */
+.main-split {
+    -fx-background-color: -color-bg;
+    -fx-padding: 0;
+}
+
+.main-split > .split-pane-divider {
+    -fx-background-color: -color-separator;
+    -fx-padding: 0 1 0 0;
+}
+
+/* ── Menu Panel ──────────────────────────────────────────────────────── */
+.menu-panel {
+    -fx-background-color: -color-bg;
+}
+
+/* ── Category Bar ────────────────────────────────────────────────────── */
+.category-bar {
+    -fx-background-color: -color-bg-2;
+    -fx-border-color: -color-separator;
+    -fx-border-width: 0 0 1 0;
+}
+
+.category-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: -color-text-secondary;
+    -fx-font-size: 13px;
+    -fx-padding: 8 18 8 18;
+    -fx-background-radius: 20;
+    -fx-border-width: 1;
+    -fx-border-radius: 20;
+    -fx-border-color: transparent;
+    -fx-cursor: hand;
+    -fx-font-family: "Georgia", serif;
+}
+
+.category-btn:hover {
+    -fx-background-color: -color-surface;
+    -fx-text-fill: -color-text-primary;
+}
+
+.category-btn-active {
+    -fx-background-color: -color-accent;
+    -fx-text-fill: -color-bg;
+    -fx-font-weight: bold;
+    -fx-border-color: -color-accent;
+}
+
+.category-btn-active:hover {
+    -fx-background-color: -color-accent-light;
+    -fx-border-color: -color-accent-light;
+}
+
+/* ── Menu Scroll + Grid ──────────────────────────────────────────────── */
+.menu-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+
+.menu-scroll > .viewport {
+    -fx-background-color: -color-bg;
+}
+
+.menu-scroll .scroll-bar {
+    -fx-background-color: -color-bg;
+}
+
+.menu-scroll .scroll-bar .thumb {
+    -fx-background-color: -color-surface;
+    -fx-background-radius: 3;
+}
+
+.menu-grid {
+    -fx-background-color: transparent;
+}
+
+/* ── Menu Card ───────────────────────────────────────────────────────── */
+.menu-card {
+    -fx-background-color: -color-bg-card;
+    -fx-background-radius: 10;
+    -fx-border-color: -color-separator;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-pref-width: 240;
+    -fx-max-width: 260;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 8, 0, 0, 2);
+}
+
+.menu-card:hover {
+    -fx-background-color: -color-surface;
+    -fx-border-color: -color-accent-muted;
+    -fx-effect: dropshadow(gaussian, rgba(200,145,58,0.25), 16, 0, 0, 4);
+    -fx-translate-y: -2;
+}
+
+.card-emoji {
+    -fx-font-size: 34px;
+    -fx-padding: 0 0 4 0;
+}
+
+.card-popular-badge {
+    -fx-background-color: -color-accent;
+    -fx-text-fill: -color-bg;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-padding: 2 8 2 8;
+    -fx-background-radius: 10;
+    -fx-font-family: "Georgia", serif;
+}
+
+.card-name {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-text-primary;
+    -fx-wrap-text: true;
+    -fx-font-family: "Georgia", serif;
+}
+
+.card-description {
+    -fx-font-size: 12px;
+    -fx-text-fill: -color-text-secondary;
+    -fx-wrap-text: true;
+    -fx-line-spacing: 2;
+    -fx-font-family: "Georgia", serif;
+}
+
+.card-footer {
+    -fx-border-color: -color-separator;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 10 14 10 14;
+}
+
+.card-price {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-accent;
+    -fx-font-family: "Georgia", serif;
+}
+
+.add-btn {
+    -fx-background-color: -color-accent;
+    -fx-text-fill: -color-bg;
+    -fx-font-size: 18px;
+    -fx-min-width: 32;
+    -fx-min-height: 32;
+    -fx-max-width: 32;
+    -fx-max-height: 32;
+    -fx-background-radius: 16;
+    -fx-cursor: hand;
+    -fx-padding: 0;
+    -fx-font-weight: bold;
+}
+
+.add-btn:hover {
+    -fx-background-color: -color-accent-light;
+}
+
+/* ── Order Panel ─────────────────────────────────────────────────────── */
+.order-panel {
+    -fx-background-color: -color-bg-2;
+    -fx-border-color: -color-separator;
+    -fx-border-width: 0 0 0 1;
+}
+
+.order-header {
+    -fx-background-color: -color-bg-card;
+    -fx-padding: 16 16 16 16;
+    -fx-border-color: -color-separator;
+    -fx-border-width: 0 0 1 0;
+}
+
+.order-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-text-primary;
+    -fx-font-family: "Georgia", serif;
+    -fx-font-style: italic;
+}
+
+.clear-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: -color-danger;
+    -fx-font-size: 12px;
+    -fx-cursor: hand;
+    -fx-border-color: -color-danger;
+    -fx-border-radius: 4;
+    -fx-border-width: 1;
+    -fx-padding: 4 10 4 10;
+    -fx-background-radius: 4;
+}
+
+.clear-btn:hover {
+    -fx-background-color: -color-danger;
+    -fx-text-fill: white;
+}
+
+/* ── Customer Row ────────────────────────────────────────────────────── */
+.customer-row {
+    -fx-background-color: -color-bg-card;
+    -fx-border-color: -color-separator;
+    -fx-border-width: 0 0 1 0;
+}
+
+.customer-label {
+    -fx-text-fill: -color-text-secondary;
+    -fx-font-size: 13px;
+}
+
+.customer-field {
+    -fx-background-color: -color-surface;
+    -fx-text-fill: -color-text-primary;
+    -fx-prompt-text-fill: -color-text-muted;
+    -fx-border-color: -color-separator;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 6 10 6 10;
+    -fx-font-size: 13px;
+    -fx-font-family: "Georgia", serif;
+}
+
+.customer-field:focused {
+    -fx-border-color: -color-accent;
+}
+
+/* ── Order Table ─────────────────────────────────────────────────────── */
+.order-table {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-table-cell-border-color: -color-separator;
+}
+
+.order-table .column-header-background {
+    -fx-background-color: -color-bg-card;
+}
+
+.order-table .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color: -color-separator;
+    -fx-border-width: 0 0 1 0;
+}
+
+.order-table .column-header .label {
+    -fx-text-fill: -color-text-muted;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Georgia", serif;
+}
+
+.order-table .table-row-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: -color-separator;
+    -fx-border-width: 0 0 1 0;
+    -fx-text-fill: -color-text-primary;
+}
+
+.order-table .table-row-cell:hover {
+    -fx-background-color: -color-surface;
+}
+
+.order-table .table-row-cell:selected {
+    -fx-background-color: -color-surface;
+}
+
+.order-table .table-cell {
+    -fx-text-fill: -color-text-primary;
+    -fx-font-size: 13px;
+    -fx-padding: 8 8 8 8;
+    -fx-font-family: "Georgia", serif;
+}
+
+.order-table .placeholder .label {
+    -fx-text-fill: -color-text-muted;
+    -fx-font-size: 13px;
+    -fx-font-style: italic;
+}
+
+/* Qty buttons in table */
+.qty-minus-btn, .qty-plus-btn {
+    -fx-background-color: -color-surface;
+    -fx-text-fill: -color-text-primary;
+    -fx-font-size: 14px;
+    -fx-min-width: 24;
+    -fx-min-height: 24;
+    -fx-max-width: 24;
+    -fx-max-height: 24;
+    -fx-background-radius: 12;
+    -fx-cursor: hand;
+    -fx-padding: 0;
+}
+
+.qty-minus-btn:hover {
+    -fx-background-color: -color-danger;
+    -fx-text-fill: white;
+}
+
+.qty-plus-btn:hover {
+    -fx-background-color: -color-accent;
+    -fx-text-fill: -color-bg;
+}
+
+.remove-row-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: -color-text-muted;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-padding: 0;
+    -fx-border-width: 0;
+}
+
+.remove-row-btn:hover {
+    -fx-text-fill: -color-danger;
+}
+
+/* ── Notes Section ───────────────────────────────────────────────────── */
+.notes-section {
+    -fx-border-color: -color-separator;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 10 16 10 16;
+}
+
+.notes-label {
+    -fx-text-fill: -color-text-muted;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Georgia", serif;
+}
+
+.notes-field {
+    -fx-background-color: -color-surface;
+    -fx-text-fill: -color-text-primary;
+    -fx-prompt-text-fill: -color-text-muted;
+    -fx-border-color: -color-separator;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-font-size: 12px;
+    -fx-font-family: "Georgia", serif;
+}
+
+.notes-field:focused {
+    -fx-border-color: -color-accent;
+}
+
+/* ── Totals ──────────────────────────────────────────────────────────── */
+.totals-section {
+    -fx-background-color: -color-bg-card;
+    -fx-border-color: -color-separator;
+    -fx-border-width: 1 0 1 0;
+}
+
+.total-label, .tip-label {
+    -fx-text-fill: -color-text-secondary;
+    -fx-font-size: 13px;
+    -fx-font-family: "Georgia", serif;
+}
+
+.tip-label {
+    -fx-font-size: 12px;
+    -fx-font-style: italic;
+    -fx-text-fill: -color-text-muted;
+}
+
+.total-value {
+    -fx-text-fill: -color-text-primary;
+    -fx-font-size: 13px;
+    -fx-font-family: "Georgia", serif;
+}
+
+.total-divider {
+    -fx-background-color: -color-separator;
+}
+
+.grand-total-label {
+    -fx-text-fill: -color-text-primary;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Georgia", serif;
+}
+
+.grand-total-value {
+    -fx-text-fill: -color-accent;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Georgia", serif;
+}
+
+.tip-value {
+    -fx-text-fill: -color-text-muted;
+    -fx-font-size: 12px;
+    -fx-font-style: italic;
+    -fx-font-family: "Georgia", serif;
+}
+
+/* ── Action Buttons ──────────────────────────────────────────────────── */
+.action-section {
+    -fx-background-color: -color-bg-2;
+    -fx-padding: 14 16 20 16;
+}
+
+.place-order-btn {
+    -fx-background-color: -color-accent;
+    -fx-text-fill: -color-bg;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 14 20 14 20;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-font-family: "Georgia", serif;
+}
+
+.place-order-btn:hover {
+    -fx-background-color: -color-accent-light;
+}
+
+.print-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: -color-text-secondary;
+    -fx-font-size: 13px;
+    -fx-padding: 10 20 10 20;
+    -fx-background-radius: 8;
+    -fx-border-color: -color-separator;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-cursor: hand;
+    -fx-font-family: "Georgia", serif;
+}
+
+.print-btn:hover {
+    -fx-background-color: -color-surface;
+    -fx-text-fill: -color-text-primary;
+}
+
+/* ── Status Bar ──────────────────────────────────────────────────────── */
+.status-bar {
+    -fx-background-color: -color-bg-2;
+    -fx-border-color: -color-separator;
+    -fx-border-width: 1 0 0 0;
+}
+
+.status-label {
+    -fx-text-fill: -color-text-muted;
+    -fx-font-size: 12px;
+    -fx-font-family: "Georgia", serif;
+    -fx-font-style: italic;
+}
+
+.order-id-label {
+    -fx-text-fill: -color-accent-muted;
+    -fx-font-size: 11px;
+    -fx-font-family: "Georgia", serif;
+}
+
+.time-label {
+    -fx-text-fill: -color-text-muted;
+    -fx-font-size: 11px;
+    -fx-font-family: "Georgia", serif;
+}
+
+/* ── Alert Dialog overrides ──────────────────────────────────────────── */
+.dialog-pane {
+    -fx-background-color: -color-bg-card;
+    -fx-border-color: -color-separator;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: -color-bg-2;
+}
+
+.dialog-pane .header-panel .label {
+    -fx-text-fill: -color-text-primary;
+    -fx-font-size: 16px;
+    -fx-font-family: "Georgia", serif;
+}
+
+.dialog-pane .content.label {
+    -fx-text-fill: -color-text-primary;
+    -fx-font-size: 13px;
+    -fx-font-family: "Georgia", serif;
+}
+
+.dialog-pane .button-bar .button {
+    -fx-background-color: -color-accent;
+    -fx-text-fill: -color-bg;
+    -fx-background-radius: 4;
+    -fx-font-family: "Georgia", serif;
+}
+
+.dialog-pane .button-bar .button:hover {
+    -fx-background-color: -color-accent-light;
+}
+
+.dialog-pane .button-bar .cancel-button {
+    -fx-background-color: -color-surface;
+    -fx-text-fill: -color-text-primary;
+}
